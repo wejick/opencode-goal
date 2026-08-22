@@ -1,0 +1,30 @@
+{
+  "name": "@wejick/opencode-goal",
+  "version": "0.1.0",
+  "description": "Persistent Codex-style goal mode for OpenCode 2 — a goal runs across turns until verifiably achieved",
+  "type": "module",
+  "license": "MIT",
+  "author": "wejick",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wejick/opencode-goal.git"
+  },
+  "keywords": ["opencode", "opencode2", "plugin", "goal", "agent", "codex"],
+  "exports": {
+    ".": {
+      "import": "./goal.ts",
+      "types": "./goal.ts"
+    }
+  },
+  "files": [
+    "goal.ts",
+    "goal-command.md",
+    "README.md"
+  ],
+  "dependencies": {
+    "@opencode-ai/plugin": "0.0.0-beta-17898"
+  },
+  "devDependencies": {
+    "@types/node": "^22"
+  }
+}
