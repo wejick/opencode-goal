@@ -1,8 +1,6 @@
 # opencode-goal
 
-Persistent Codex-style goal mode for OpenCode 2. Goal semantics ported
-from [pi-goal](https://github.com/code-yeongyu/pi-goal); the harness uses
-opencode2-native primitives only.
+Goal mode for OpenCode 2. Based on from [pi-goal](https://github.com/code-yeongyu/pi-goal);
 
 A goal stays active across turns. When a turn ends cleanly and the goal is
 still active, the plugin queues a hidden synthetic continuation prompt
@@ -81,21 +79,3 @@ directly.
 - **Objective limit**: 4,000 chars (put longer specs in a file and refer to it)
 - **Max iterations**: 200 continuations (override with
   `OPENCODE_GOAL_MAX_ITERATIONS`)
-
-## Files
-
-- `goal.ts` — the plugin (v2 `Plugin.define` promise API)
-- `goal-command.md` — the `/goal` slash command (installs as `command/goal.md`)
-
-## Notes
-
-- State is stored per session in the plugin KV storage (`goal:<sessionID>`).
-- The running plugin code is loaded at server start; restart opencode after
-  editing `goal.ts`. (File edits do trigger hot-reloads in some setups —
-  verify after changes.)
-- Tools are registered with `options: { codemode: false }` so they resolve
-  in the **direct tool registry** (callable in every normal session). Without
-  that flag, v2 places plugin tools only in the Code Mode catalog, where
-  regular sessions fail with `Unknown tool: goal_create`.
-- Debug logging: set `OPENCODE_GOAL_DEBUG=1` in the server environment to
-  trace lifecycle decisions in `~/.config/opencode/goal-debug.log`.
